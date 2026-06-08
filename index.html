@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сервис в спортивной школе — Пособие для сотрудников</title>
+<style>
+  :root {
+    --primary: #0A5F9E;
+    --primary-light: #1188D4;
+    --accent: #FF6B35;
+    --accent-soft: #FFF0EB;
+    --dark: #1B1F3B;
+    --gray: #F4F6F9;
+    --text: #2D3748;
+    --text-light: #718096;
+    --white: #ffffff;
+    --success: #38A169;
+    --success-bg: #F0FFF4;
+    --danger: #E53E3E;
+    --danger-bg: #FFF5F5;
+    --warning: #D69E2E;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(27,31,59,0.08);
+    --shadow-hover: 0 8px 32px rgba(27,31,59,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--gray);
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid #E2E8F0;
+    position: sticky;
+    top: 0; z-index: 100;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.04);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-weight: 800; font-size: 1.1rem; color: var(--primary);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; background: var(--primary);
+    border-radius: 10px; display: grid; place-items: center;
+    color: white; font-size: 1.2rem;
+  }
+  .menu-btn {
+    background: none; border: none; font-size: 1.5rem; cursor: pointer;
+    color: var(--dark); display: none;
+  }
+  nav.desktop { display: flex; gap: 6px; }
+  nav.desktop a {
+    text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.85rem;
+    padding: 8px 14px; border-radius: 8px; transition: .2s;
+    white-space: nowrap;
+  }
+  nav.desktop a:hover, nav.desktop a.active {
+    color: var(--primary); background: #EBF8FF;
+  }
+  .mobile-nav {
+    display: none; flex-direction: column; gap: 4px;
+    background: var(--white); padding: 12px 24px; border-bottom: 1px solid #E2E8F0;
+  }
+  .mobile-nav a {
+    text-decoration: none; color: var(--text); font-weight: 600; padding: 10px 12px; border-radius: 8px;
+  }
+  .mobile-nav a:hover { background: #EBF8FF; color: var(--primary); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0A5F9E 0%, #1B1F3B 100%);
+    color: var(--white); padding: 80px 0 64px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -10%; top: -20%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: rgba(255,255,255,0.03); pointer-events: none;
+  }
+  .hero h1 { font-size: 2.4rem; line-height: 1.15; font-weight: 800; margin-bottom: 16px; }
+  .hero p { font-size: 1.15rem; opacity: 0.85; max-width: 640px; margin-bottom: 28px; }
+  .badge-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(6px);
+    padding: 6px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 600;
+  }
+  .hero-cta {
+    margin-top: 32px; display: inline-flex; gap: 12px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+    border-radius: var(--radius); font-weight: 700; font-size: 1rem; cursor: pointer;
+    text-decoration: none; transition: .2s; border: none;
+  }
+  .btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 4px 14px rgba(255,107,53,0.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,107,53,0.45); }
+  .btn-ghost { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.25); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+
+  /* Section styling */
+  section { padding: 64px 0; }
+  section:nth-child(even) { background: var(--white); }
+  .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; color: var(--dark); }
+  .section-sub { color: var(--text-light); font-size: 1.05rem; margin-bottom: 36px; max-width: 700px; }
+
+  /* Cards */
+  .grid { display: grid; gap: 20px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card {
+    background: var(--white); border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--shadow); transition: .2s; border: 1px solid #EDF2F7;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card-icon {
+    width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 1.5rem; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+  .card p { color: var(--text-light); font-size: 0.95rem; }
+
+  /* Script block */
+  .script-box {
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius); padding: 24px;
+    margin: 18px 0; position: relative;
+  }
+  .script-box.good { border-left: 5px solid var(--success); background: var(--success-bg); }
+  .script-box.bad { border-left: 5px solid var(--danger); background: var(--danger-bg); }
+  .script-label {
+    position: absolute; top: -12px; left: 20px; font-weight: 700; font-size: 0.75rem;
+    padding: 4px 12px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .good .script-label { background: var(--success); color: white; }
+  .bad .script-label { background: var(--danger); color: white; }
+  .script-title { font-weight: 700; color: var(--dark); margin-bottom: 8px; font-size: 1.05rem; }
+  .script-text { font-style: italic; color: var(--text); line-height: 1.7; }
+  .script-text b { font-style: normal; color: var(--primary); }
+
+  /* Tips / checklist */
+  .tip {
+    display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 12px;
+    background: var(--white); margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .tip-num {
+    min-width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: white;
+    display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .tip-content h4 { font-weight: 700; font-size: 1rem; color: var(--dark); margin-bottom: 4px; }
+  .tip-content p { color: var(--text-light); font-size: 0.95rem; }
+
+  /* Comparison table */
+  .compare-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .compare-table th {
+    text-align: left; padding: 14px 16px; background: var(--gray); font-weight: 700; font-size: 0.85rem;
+    color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .compare-table td { padding: 16px; border-bottom: 1px solid #EDF2F7; vertical-align: top; }
+  .compare-table .col-bad { color: var(--danger); background: var(--danger-bg); width: 40%; }
+  .compare-table .col-good { color: var(--success); background: var(--success-bg); width: 40%; }
+  .compare-table .col-sit { font-weight: 700; color: var(--dark); width: 20%; }
+
+  /* Accordion */
+  .accordion { border: 1px solid #E2E8F0; border-radius: var(--radius); overflow: hidden; background: var(--white); margin-bottom: 14px; }
+  .accordion-header {
+    display: flex; justify-content: space-between; align-items: center; padding: 18px 22px;
+    cursor: pointer; font-weight: 700; color: var(--dark); background: var(--white);
+    transition: .2s; border: none; width: 100%; font-size: 1rem; text-align: left;
+  }
+  .accordion-header:hover { background: #F8FAFC; }
+  .accordion-header::after { content: '+'; font-size: 1.4rem; color: var(--primary); font-weight: 400; transition: .2s; }
+  .accordion.open .accordion-header::after { content: '−'; }
+  .accordion-body { display: none; padding: 0 22px 22px; color: var(--text); font-size: 0.95rem; line-height: 1.7; }
+  .accordion.open .accordion-body { display: block; }
+
+  /* Quiz */
+  .quiz-card {
+    background: var(--white); border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--shadow); border: 1px solid #EDF2F7;
+  }
+  .quiz-question { font-weight: 700; font-size: 1.1rem; margin-bottom: 16px; color: var(--dark); }
+  .quiz-options button {
+    display: block; width: 100%; text-align: left; padding: 14px 18px; margin-bottom: 10px;
+    border-radius: 10px; border: 2px solid #E2E8F0; background: var(--white); cursor: pointer;
+    font-size: 1rem; color: var(--text); transition: .15s; font-weight: 500;
+  }
+  .quiz-options button:hover { border-color: var(--primary-light); background: #EBF8FF; }
+  .quiz-options button.correct { border-color: var(--success); background: var(--success-bg); color: #22543D; }
+  .quiz-options button.wrong { border-color: var(--danger); background: var(--danger-bg); color: #742A2A; }
+  .quiz-result { margin-top: 14px; font-weight: 700; padding: 12px 16px; border-radius: 10px; display: none; }
+
+  /* Checklist printable */
+  .checklist { background: var(--white); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+  .checklist-item {
+    display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EDF2F7;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .checkbox { width: 20px; height: 20px; border: 2px solid #CBD5E0; border-radius: 4px; flex-shrink: 0; }
+
+  /* Footer */
+  footer { background: var(--dark); color: rgba(255,255,255,0.7); padding: 40px 0; font-size: 0.9rem; }
+  footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer a { color: rgba(255,255,255,0.9); text-decoration: none; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .menu-btn { display: block; }
+    nav.desktop { display: none; }
+    .hero h1 { font-size: 1.7rem; }
+    .hero { padding: 56px 0 48px; }
+  }
+  @media (max-width: 600px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* Print styles */
+  @media print {
+    header, .hero, .quiz-card, .accordion-header, .menu-btn, .hero-cta, footer { display: none !important; }
+    .card, .script-box, .tip, .checklist { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    body { background: white; color: black; }
+    section { padding: 20px 0; }
+    .accordion-body { display: block !important; }
+  }
+
+  /* Scroll progress */
+  #progressBar {
+    position: fixed; top: 0; left: 0; height: 3px; background: var(--accent);
+    width: 0%; z-index: 101; transition: width 0.1s;
+  }
+
+  /* Role tags */
+  .role-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 99px; margin-right: 6px; letter-spacing: 0.03em;
+  }
+  .tag-all { background: #E9D8FD; color: #553C9A; }
+  .tag-admin { background: #BEE3F8; color: #2C5282; }
+  .tag-vahter { background: #C6F6D5; color: #276749; }
+  .tag-trener { background: #FEEBC8; color: #975A16; }
+  .tag-met { background: #FED7D7; color: #9B2C2C; }
+
+  /* Stats highlight */
+  .stats-bar {
+    display: flex; gap: 20px; flex-wrap: wrap; margin: 28px 0;
+  }
+  .stat {
+    background: var(--white); padding: 20px 24px; border-radius: var(--radius);
+    box-shadow: var(--shadow); flex: 1; min-width: 200px; text-align: center;
+  }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--primary); line-height: 1; }
+  .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 8px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">
+      <div class="logo-icon">🏃</div>
+      <span>Сервис в спортивной школе</span>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Меню">☰</button>
+    <nav class="desktop" id="desktopNav">
+      <a href="#about" class="active">О проекте</a>
+      <a href="#philosophy">Философия</a>
+      <a href="#phone">Телефон</a>
+      <a href="#meeting">Встреча</a>
+      <a href="#difficult">Сложности</a>
+      <a href="#roles">По ролям</a>
+      <a href="#scripts">Скрипты</a>
+      <a href="#check">Чек-листы</a>
+    </nav>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="toggleMenu()">О проекте</a>
+    <a href="#philosophy" onclick="toggleMenu()">Философия</a>
+    <a href="#phone" onclick="toggleMenu()">Телефон</a>
+    <a href="#meeting" onclick="toggleMenu()">Встреча</a>
+    <a href="#difficult" onclick="toggleMenu()">Сложности</a>
+    <a href="#roles" onclick="toggleMenu()">По ролям</a>
+    <a href="#scripts" onclick="toggleMenu()">Скрипты</a>
+    <a href="#check" onclick="toggleMenu()">Чек-листы</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="about">
+  <div class="container">
+    <h1>Мы не просто госорганизация.<br>Мы — точка старта будущих чемпионов.</h1>
+    <p>Обучающее пособие для сотрудников муниципальных спортивных школ Екатеринбурга: как сделать так, чтобы родители чувствовали себя гостями, а не petitioner'ами.</p>
+    <div class="badge-list">
+      <span class="badge">29 спортивных школ</span>
+      <span class="badge">57 видов спорта</span>
+      <span class="badge">Вахтеры, администраторы, тренеры, методисты</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#philosophy" class="btn btn-primary">Начать обучение ↓</a>
+      <a href="#check" class="btn btn-ghost">Быстрые чек-листы</a>
+    </div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section id="philosophy">
+  <div class="container">
+    <h2 class="section-title">Почему сервис — это конкурентное преимущество</h2>
+    <p class="section-sub">Родитель выбирает не только вид спорта и тренера. Он выбирает <b>ощущение</b>, с которым ребёнок будет приходить в школу 3–5 раз в неделю.</p>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num">70%</div>
+        <div class="stat-label">родителей уходят из-за плохого сервиса, а не из-за тренера</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3 сек</div>
+        <div class="stat-label">формируется первое впечатление при звонке или встрече</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">недовольный родитель расскажет о проблеме в среднем 11 людям</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top: 24px;">
+      <div class="card">
+        <div class="card-icon" style="background:#EBF8FF;">🚫</div>
+        <h3>Миф «госорганизации»</h3>
+        <p>«Тут всё равно всё медленно», «на меня никто не обратит внимания», «сам разбирайся». Эти стереотипы разрушаем мы — каждый звонок, каждое приветствие, каждый провожающий взгляд.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FFF0EB;">✨</div>
+        <h3>Новый стандарт</h3>
+        <p>Быстро, прозрачно, с улыбкой. Родитель должен понимать, куда идти, зачем подписывать, когда начнётся тренировка и сколько это будет стоить. Без туманных формулировок.</p>
+      </div>
+    </div>
+
+    <div class="script-box bad" style="margin-top:28px;">
+      <span class="script-label">Старый подход</span>
+      <div class="script-title">Родитель звонит в спортивную школу</div>
+      <div class="script-text">
+        — Алло?<br>
+        — Здравствуйте, я хочу записать ребёнка в секцию плавания.<br>
+        — Набор закрыт. <i>(кидает трубку)</i>
+      </div>
+    </div>
+    <div class="script-box good">
+      <span class="script-label">Сервисный подход</span>
+      <div class="script-title">Родитель звонит в спортивную школу</div>
+      <div class="script-text">
+        — Спортивная школа №19, вас приветствует администратор <b>Анна</b>, добрый день! Чем могу помочь?<br>
+        — Добрый день, хочу записать ребёнка в плавание.<br>
+        — <b>Отличный выбор!</b> Сейчас уточню наличие мест в группах для вашего возраста. Сколько лет вашему ребёнку и есть ли у него медицинская справка? <b>Я сразу вас проконсультирую.</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Phone Module -->
+<section id="phone">
+  <div class="container">
+    <h2 class="section-title">Модуль 1. Телефон — лицо школы</h2>
+    <p class="section-sub">Прежде чем родитель переступит порог школы, он звонит. Всё решается за 15–30 секунд первого контакта. Вахтер, администратор, тренер — кто бы ни поднял трубку, он становится школой.</p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon" style="background:#E9F5FF;">📞</div>
+        <h3>1. Приветствие</h3>
+        <p>Называйте учреждение и себя. Улыбайтесь — это слышно по голосу. <b>«Спортивная школа №__, добрый день, вас приветствует ...»</b></p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#E9F5FF;">🎯</div>
+        <h3>2. Уточнение</h3>
+        <p>Не давайте коротких ответов. <b>«Сейчас уточню»</b> звучит лучше, чем «не знаю». Если не владеете информацией — передайте тому, кто владеет.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#E9F5FF;">🤝</div>
+        <h3>3. Завершение</h3>
+        <p>Зафиксируйте договорённость. <b>«Ждём вас завтра в 17:00, вам подскажут на ресепшн. До встречи!»</b></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:36px; margin-bottom:16px; font-size:1.2rem; color:var(--dark);">Сравнение: «плохо» vs «хорошо»</h3>
+    <table class="compare-table">
+      <tr>
+        <th class="col-sit">Ситуация</th>
+        <th class="col-bad">❌ Так нельзя</th>
+        <th class="col-good">✅ Так нужно</th>
+      </tr>
+      <tr>
+        <td class="col-sit">Приветствие</td>
+        <td class="col-bad">— Алло. (молчание) — Да? — Кого надо?</td>
+        <td class="col-good">— Спортивная школа №19, вас приветствует Елена Викторовна, добрый день!</td>
+      </tr>
+      <tr>
+        <td class="col-sit">Вопрос о наборе</td>
+        <td class="col-bad">— Набор закрыт. / — Не знаем, звоните в сентябре.</td>
+        <td class="col-good">— В каком виде спорта и какой возраст ребёнка? Я сейчас уточню у методиста и перезвоню вам в течение 15 минут. Оставьте, пожалуйста, номер.</td>
+      </tr>
+      <tr>
+        <td class="col-sit">Перевод звонка</td>
+        <td class="col-bad">— Это не ко мне, звоните другому номеру. (кидает трубку)</td>
+        <td class="col-good">— Этот вопрос лучше обсудить с инструктором-методистом Ириной. Сейчас соединю вас. Если она не ответит — я приму ваш номер и она перезвонит сегодня до 18:00.</td>
+      </tr>
+      <tr>
+        <td class="col-sit">Возражение «дорого»</td>
+        <td class="col-bad">— Ну такова цена. Бюджетных мест нет.</td>
+        <td class="col-good">— В нашей школе есть бюджетные группы, которые формируются по результатам отборочных просмотров. Давайте запишем вашего ребёнка на просмотр — это бесплатно, и тренер определит группу.</td>
+      </tr>
+      <tr>
+        <td class="col-sit">Завершение</td>
+        <td class="col-bad">— Ладно. / — Всё. / — Кидает трубку.</td>
+        <td class="col-good">— Спасибо за звонок! Ждём вас в четверг в 17:00. Хорошего дня!</td>
+      </tr>
+    </table>
+
+    <div class="quiz-card" style="margin-top: 28px;">
+      <div class="quiz-question">❓ Тест: как ответить на возражение «А в другой школе ближе к дому»?</div>
+      <div class="quiz-options" id="q1">
+        <button onclick="checkQ1(this, false)">Ну езжайте туда, нам всё равно.</button>
+        <button onclick="checkQ1(this, true)">Понимаю, география важна. Давайте я расскажу, чем наша школа отличается по программе и тренерскому составу — тогда вы сможете сравнить осознанно.</button>
+        <button onclick="checkQ1(this, false)">У нас лучшие тренеры в городе, это факт.</button>
+      </div>
+      <div class="quiz-result" id="r1" style="background:var(--success-bg); color:#22543D;">
+        ✅ Правильно! Не спорить, а дать информацию для выбора. Родитель чувствует уважение к его логике.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meeting Module -->
+<section id="meeting">
+  <div class="container">
+    <h2 class="section-title">Модуль 2. Первая встреча — поступление в бюджетную группу</h2>
+    <p class="section-sub">Родитель пришёл в школу. Он нервничает: боится бюрократии, очередей, непонятных требований. Наша задача — превратить визит в приятное событие.</p>
+
+    <div class="tip">
+      <div class="tip-num">1</div>
+      <div class="tip-content">
+        <h4>Встреча на входе</h4>
+        <p>Вахтер — не «шлагбаум». Это первый человек, который создаёт настроение. <b>«Добрый день! Какая секция вас интересует?»</b> — лучше, чем «Куда прёшься?».</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">2</div>
+      <div class="tip-content">
+        <h4>Ориентация в пространстве</h4>
+        <p>Не показывайте пальцем «туда». Выходите из-за стола и провожайте. «Пойдёмте, я покажу кабинет методиста и зал, где проходит просмотр».</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">3</div>
+      <div class="tip-content">
+        <h4>Язык цифр и прозрачность</h4>
+        <p>Расскажите по шагам: что сегодня, что через неделю, что в конце месяца. Не говорите «потом разберётесь». Родитель должен уйти с планом.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">4</div>
+      <div class="tip-content">
+        <h4>Покажите, а не расскажите</h4>
+        <p>Если есть возможность — проведите микро-экскурсию: раздевалки, зал, доска почёта. Родитель должен увидеть, что это современное место, а не подвал 1990-х.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-num">5</div>
+      <div class="tip-content">
+        <h4>Финал встречи — сумка знаний</h4>
+        <p>Отдайте памятку или листовку с контактами, расписанием просмотра, списком документов. <b>«Вот ваша карта родителя. Если вопросы — звоните мне лично»</b>.</p>
+      </div>
+    </div>
+
+    <div class="script-box good" style="margin-top: 24px;">
+      <span class="script-label">Сценарий: приём документов на бюджет</span>
+      <div class="script-title">Администратор + инструктор-методист</div>
+      <div class="script-text">
+        <b>Администратор:</b> — Добрый день! Вы к нам на просмотр в группу начальной подготовки? Чудесно, сейчас методист вас примет. Пока заполните анкету — это 2 минуты. Чай или кофе? У нас есть кулер рядом.<br><br>
+        <b>Методист:</b> — Здравствуйте, меня зовут Дмитрий Юрьевич, я веду набор в группы плавания 7–9 лет. Ваш ребёнок занимался раньше? ... Отлично. Сейчас расскажу, как проходит просмотр: сначала базовая физподготовка, потом пробное занятие в воде. Всё занимает 40 минут. Расписание и список вещей — вот на памятке. Следующий просмотр — в среду в 18:00. Записываю?
+      </div>
+    </div>
+
+    <div class="quiz-card" style="margin-top: 28px;">
+      <div class="quiz-question">❓ Родитель пришёл без справки от педиатра. Что делать?</div>
+      <div class="quiz-options" id="q2">
+        <button onclick="checkQ2(this, false)">— Без справки мы ничего не можем. Приходите, когда будет.</button>
+        <button onclick="checkQ2(this, true)">— Справка понадобится перед первым полноценным занятием. Сейчас мы можем провести пробный просмотр и зафиксировать место. Вот шаблон справки — врачи обычно делают за 1 день.</button>
+        <button onclick="checkQ2(this, false)">— Ну, врачи сейчас всё равно тормозят, придётся подождать.</button>
+      </div>
+      <div class="quiz-result" id="r2" style="background:var(--success-bg); color:#22543D;">
+        ✅ Верно! Не закрывать дверь, а предложить промежуточный шаг. Родитель уходит с ощущением, что ему помогли, а не отказали.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Difficult situations -->
+<section id="difficult">
+  <div class="container">
+    <h2 class="section-title">Модуль 3. Сложные ситуации и конфликтология</h2>
+    <p class="section-sub">Недовольный родитель — это не враг. Это человек, которому важно, и он выбрал нас для выражения тревоги. Правильная реакция превращает конфликт в лояльность.</p>
+
+    <div class="accordion open">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        «Почему моего ребёнка не взяли в бюджетную группу?»
+      </button>
+      <div class="accordion-body">
+        <b>Не говорите:</b> «Не прошёл по конкурсу». <br>
+        <b>Говорите:</b> «На данный момент в бюджетной группе вашего возраста мест нет. Мы обязательно включим вас в лист ожидания и перезвоним, как только появится вакансия. А пока есть группы с частичной оплатой — давайте расскажу, в чём разница программ».
+        <br><br>
+        <span class="role-tag tag-all">Для всех</span> Всегда давайте альтернативу и чёткий таймлайн. Не оставляйте в «пустоте».
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        «Тренер придирается / много кричит»
+      </button>
+      <div class="accordion-body">
+        <b>Не говорите:</b> «Тренер — авторитет, не лезьте в методику». <br>
+        <b>Говорите:</b> «Понимаю вашу тревогу. Давайте так: я свяжу вас напрямую с заведующим отделением, и вы на следующей тренировке вместе сможете посмотреть занятие из зала. Мы хотим, чтобы вам было комфортно».
+        <br><br>
+        <span class="role-tag tag-admin">Администратор</span> Не защищайте тренера вслепую — покажите готовность разобраться. Даже если тренер прав, родитель должен чувствовать, что его услышали.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        «У вас всё через ж*пу! Долго, медленно, никто не понимает!»
+      </button>
+      <div class="accordion-body">
+        Алгоритм: <b>1) Принять эмоцию.</b> «Я вижу, что вы расстроены, и я вас понимаю». <b>2) Перефразировать.</b> «Если я правильно понял, проблема в том, что ...». <b>3) Действие.</b> «Я лично разберусь и перезвоню вам сегодня до 18:00. Вот мой прямой номер».
+        <br><br>
+        <span class="role-tag tag-all">Для всех</span> Не оправдывайтесь и не спорьте. Эмоцию нельзя логикой перебить — только принять и перевести в решение.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        «В другой школе лучше условия»
+      </button>
+      <div class="accordion-body">
+        <b>Говорите:</b> «Отлично, что вы сравниваете — это значит, вам важно качество. Давайте я покажу конкретные преимущества нашей школы по вашему виду спорта: (1) список тренеров и их квалификация, (2) расписание и количество тренировок в неделю, (3) результаты наших воспитанников за последний год. После этого вы сможете принять взвешенное решение».
+        <br><br>
+        <span class="role-tag tag-met">Методист</span> Не критикуйте конкурентов — хвалите свои цифры и факты. Родитель должен сам сделать вывод.
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="accordion-header" onclick="toggleAcc(this)">
+        «Администратор не дозвониться / постоянно занят»
+      </button>
+      <div class="accordion-body">
+        Это техническая проблема, но решается сервисно. Варианты: автоответчик с чётким расписанием приёма, часы для записи, единый номер с переадресацией, колл-трекинг. Но главное — <b>перезванивать</b>. Если пропустили звонок — перезвоните в течение часа, не ждите, что перезвонят.
+        <br><br>
+        <span class="role-tag tag-admin">Администратор</span> «Простите за ожидание, я видел(а) пропущенный — сразу перезвонил(а). Чем могу помочь?»
+      </div>
+    </div>
+
+    <div class="quiz-card" style="margin-top: 28px;">
+      <div class="quiz-question">❓ Родитель кричит в телефон. Ваши первые слова?</div>
+      <div class="quiz-options" id="q3">
+        <button onclick="checkQ3(this, false)">— Успокойтесь, пожалуйста, я ничего не понимаю.</button>
+        <button onclick="checkQ3(this, true)">— Я вижу, что вас это сильно расстроило. Давайте разберёмся вместе. Сейчас я вас внимательно выслушаю.</button>
+        <button onclick="checkQ3(this, false)">— Это не ко мне, я просто администратор.</button>
+      </div>
+      <div class="quiz-result" id="r3" style="background:var(--success-bg); color:#22543D;">
+        ✅ Верно! Признание эмоции снижает градус. «Успокойтесь» — раздражает, а «вижу ваше расстройство» — принимает.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roles -->
+<section id="roles">
+  <div class="container">
+    <h2 class="section-title">Модуль 4. Сервис по ролям</h2>
+    <p class="section-sub">Все сотрудники школы — часть клиентского опыта. У каждого роли своей зоной влияния.</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon" style="background:#C6F6D5;">🚪</div>
+        <h3>Вахтер</h3>
+        <p><b>Миссия:</b> создать ощущение безопасности и радушия.<br><br>
+        ✅ Улыбаться, здороваться первым.<br>
+        ✅ Знать, куда направить, и называть человека по имени-отчеству.<br>
+        ✅ Не сидеть в телефоне при входящих.<br>
+        ❌ Не говорить «идите туда» — вести взглядом или встать.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#BEE3F8;">🖥️</div>
+        <h3>Администратор</h3>
+        <p><b>Миссия:</b> нулевые потери клиентов на стадии вопроса.<br><br>
+        ✅ Отвечать на звонок до 3-го гудка.<br>
+        ✅ Вести базу вопросов и перезванивать.<br>
+        ✅ Говорить человеческим языком, без чиновничьих формулировок.<br>
+        ❌ Не говорить «это не в моей компетенции» — а «сейчас передам коллеге».
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FEEBC8;">🏋️</div>
+        <h3>Тренер-преподаватель</h3>
+        <p><b>Миссия:</b> превратить родителя в союзника воспитания.<br><br>
+        ✅ Приветствовать родителя до и после тренировки (30 секунд).<br>
+        ✅ Давать обратную связь: что ребёнок делает хорошо, над чем работаем.<br>
+        ✅ Не обсуждать других детей при родителях.<br>
+        ❌ Не уходить сразу после тренировки — 5 минут на диалог.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#FED7D7;">📋</div>
+        <h3>Инструктор-методист</h3>
+        <p><b>Миссия:</b> сделать поступление понятным и прозрачным.<br><br>
+        ✅ Рассказывать о пути ребёнка: от НО до ВУС.<br>
+        ✅ Честно говорить о вероятности и сроках.<br>
+        ✅ Проводить просмотры вовремя и уважительно.<br>
+        ❌ Не создавать ощущение «экзамена» — это пробное занятие.
+        </p>
+      </div>
+    </div>
+
+    <div class="script-box good" style="margin-top: 24px;">
+      <span class="script-label">Общий принцип</span>
+      <div class="script-title">Правило 10-30-100</div>
+      <div class="script-text">
+        <b>10 секунд</b> — приветствие и улыбка.<br>
+        <b>30 секунд</b> — уточнение потребности и направление.<br>
+        <b>100% внимания</b> — когда говорит родитель, отложить телефон/бумаги.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scripts -->
+<section id="scripts">
+  <div class="container">
+    <h2 class="section-title">Модуль 5. Готовые скрипты</h2>
+    <p class="section-sub">Берите, адаптируйте, используйте. Всё построено по принципу: тёпло → понятно → конкретно.</p>
+
+    <h3 style="margin-top:24px; font-size:1.15rem; color:var(--dark);">📞 Скрипт 1. Входящий звонок о поступлении</h3>
+    <div class="script-box good">
+      <span class="script-label">Скрипт</span>
+      <div class="script-text">
+        <b>Вы:</b> — Спортивная школа № [номер], вас приветствует [имя], добрый день! Чем могу помочь?<br><br>
+        <b>Родитель:</b> — Хочу записать ребёнка на ...<br><br>
+        <b>Вы:</b> — Отлично! Сколько лет вашему ребёнку и занимался ли он раньше? <i>(уточнение)</i><br><br>
+        <b>Вы:</b> — Сейчас в нашей школе есть бюджетные группы по этому виду спорта для [возраст]. Набор идёт через отборочный просмотр. Хотите, я запишу вас? Вам удобно в [дни недели] или [дни]?<br><br>
+        <b>Вы:</b> — Замечательно. До встречи в [дата] в [время]. Приходите за 10 минут — заполним анкету. Хорошего дня!
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px; font-size:1.15rem; color:var(--dark);">🚶 Скрипт 2. Встреча в школе (вахтер → администратор)</h3>
+    <div class="script-box good">
+      <span class="script-label">Скрипт</span>
+      <div class="script-text">
+        <b>Вахтер:</b> — Добрый день! Вы к нам на просмотр / запись? Пройдёмте, пожалуйста, к администратору, это прямо за углом. <i>(встаёт, указывает рукой, а не пальцем)</i> Вам с ребёнком? До встречи!<br><br>
+        <b>Администратор:</b> — Здравствуйте! Ваше имя? ... Отлично, вы записаны на [время]. Пока заполните анкету, я позову методиста. Чай, кофе, вода? Туалет — налево, раздевалка — прямо. Вот памятка родителя — в ней всё, что вам понадобится.
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px; font-size:1.15rem; color:var(--dark);">💬 Скрипт 3. Отказ в бюджетную группу (альтернатива)</h3>
+    <div class="script-box good">
+      <span class="script-label">Скрипт</span>
+      <div class="script-text">
+        <b>Вы:</b> — К сожалению, на данный момент в бюджетной группе [возраст] мест нет. Но я могу предложить вам три варианта:<br>
+        1️⃣ Занести вас в лист ожидания — перезвоню, как только будет вакансия. Это обычно занимает [срок].<br>
+        2️⃣ Группа с частичной оплатой — тренировки те же, стоимость [X] руб./мес.<br>
+        3️⃣ Пробное занятие в другом возрастном диапазоне — возможно, подойдёт смежная группа.<br><br>
+        Какой вариант рассмотрим?
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px; font-size:1.15rem; color:var(--dark);">🤝 Скрипт 4. Передача обратной связи от тренера родителю</h3>
+    <div class="script-box good">
+      <span class="script-label">Скрипт</span>
+      <div class="script-text">
+        <b>Тренер:</b> — [Имя родителя], добрый вечер! Хотел(а) поделиться, как сегодня прошла тренировка у [имя ребёнка]. Сегодня мы работали над [элемент]. У него / неё очень хорошо получается [конкретика]. Дома можно поддержать, если порепетируете [простое упражнение]. На следующей тренировке будем ...<br><br>
+        — Если есть вопросы, я после занятий всегда на месте 15 минут. Или напишите мне в [мессенджер/почта]. До встречи в [день]!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Checklists -->
+<section id="check">
+  <div class="container">
+    <h2 class="section-title">Чек-листы и памятки</h2>
+    <p class="section-sub">Распечатайте и повесьте на рабочем месте. Используйте как ежедневный инструмент.</p>
+
+    <div class="grid grid-2">
+      <div class="checklist">
+        <h3 style="margin-bottom:16px; font-size:1.15rem; color:var(--dark);">📞 Чек-лист «Звонок в школу»</h3>
+        <div class="checklist-item"><div class="checkbox"></div><p>Трубку поднял(а) до 3 гудка</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Назвал(а) школу и себя, улыбнулся(ась)</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Выслушал(а) до конца, не перебивал(а)</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Уточнил(а) имя ребёнка и возраст</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Если не знаю ответ — сказал(а) «сейчас уточню»</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Назвал(а) конкретные дата и время просмотра/встречи</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Попрощался(ась) по-человечески</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Если обещал(а) перезвонить — поставил(а) напоминание</p></div>
+      </div>
+
+      <div class="checklist">
+        <h3 style="margin-bottom:16px; font-size:1.15rem; color:var(--dark);">🚪 Чек-лист «Родитель пришёл в школу»</h3>
+        <div class="checklist-item"><div class="checkbox"></div><p>Первое приветствие в течение 3 секунд</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Встретил(а) взглядом, не из-за бумаг/телефона</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Назвал(а) себя, поинтересовался именем родителя</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Объяснил(а) по шагам, что будет дальше</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Показал(а) туалет, раздевалку, зал</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Отдал(а) памятку/листовку с контактами</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Уточнил(а), нет ли вопросов</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Проводил(а) до выхода или передал(а) следующему специалисту</p></div>
+      </div>
+
+      <div class="checklist">
+        <h3 style="margin-bottom:16px; font-size:1.15rem; color:var(--dark);">💬 Чек-лист «Общение с недовольным»</h3>
+        <div class="checklist-item"><div class="checkbox"></div><p>Не прервал(а), дал(а) выговориться</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Признал(а) эмоцию: «Понимаю, это расстроило»</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Перефразировал(а) проблему своими словами</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Не переводил(а) стрелки на других/систему</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Предложил(а) конкретное решение или срок ответа</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Дал(а) прямой контакт для связи</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Сделал(а) всё, что обещал(а), в срок</p></div>
+      </div>
+
+      <div class="checklist">
+        <h3 style="margin-bottom:16px; font-size:1.15rem; color:var(--dark);">🏆 Чек-лист «Тренер после тренировки»</h3>
+        <div class="checklist-item"><div class="checkbox"></div><p>5 минут на диалог с родителем</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Сказал(а) 1 конкретное достижение ребёнка</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Назвал(а) 1 зону роста мягко и конструктивно</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Не сравнивал(а) с другими детьми</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Дал(а) домашнее задание / рекомендацию</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Уточнил(а), удобно ли родителю текущее расписание</p></div>
+        <div class="checklist-item"><div class="checkbox"></div><p>Напомнил(а) про следующую тренировку/сборы</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 24px; background: var(--accent-soft); border-color: #FFD3C3;">
+      <div style="font-weight:700; color: var(--accent); margin-bottom:8px;">💡 Памятка: заменяем «государственный» язык на человеческий</div>
+      <div class="grid grid-2" style="margin-top:12px;">
+        <div>
+          <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:8px;"><b>❌ Было</b></p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Набор ведётся в установленном порядке»</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Обратитесь в канцелярию»</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Данные внесены в реестр»</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Ждите уведомления»</p>
+          <p style="font-size:0.95rem;">«Претензии не рассматриваются»</p>
+        </div>
+        <div>
+          <p style="font-size:0.9rem; color:var(--text-light); margin-bottom:8px;"><b>✅ Стало</b></p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Мы набираем детей вот по этим правилам — сейчас объясню»</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Пойдёмте, я вам помогу с документами»</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Всё записали, вы в системе»</p>
+          <p style="font-size:0.95rem; margin-bottom:6px;">«Перезвоню вам 15 числа и скажу результат»</p>
+          <p style="font-size:0.95rem;">«Давайте разберёмся, что случилось, и найдём решение»</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 32px;">
+      <button class="btn btn-primary" onclick="window.print()">🖨 Распечатать чек-листы</button>
+    </div>
+  </div>
+</section>
+
+<!-- Quick reference cards -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Быстрые карточки: «что сказать, когда...»</h2>
+    <p class="section-sub">Вырежьте и положите рядом с телефоном или на ресепшен.</p>
+
+    <div class="grid grid-3">
+      <div class="card" style="border-top:4px solid var(--primary);">
+        <h3>Когда не знаешь ответ</h3>
+        <p style="font-size:0.95rem; margin-top:8px; color:var(--text);">«Отличный вопрос. Сейчас уточню у коллеги и перезвоню вам в течение [время]. Вам удобно принять звонок?»</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent);">
+        <h3>Когда родитель опаздывает</h3>
+        <p style="font-size:0.95rem; margin-top:8px; color:var(--text);">«Ничего страшного, мы вас ждали. Сейчас быстро догоним остальных, у вас есть 2 минуты на переодевание».</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--success);">
+        <h3>Когда нужно отказать</h3>
+        <p style="font-size:0.95rem; margin-top:8px; color:var(--text);">«Сейчас такая ситуация: [факт]. Но я могу предложить вам [альтернатива]. Давайте сделаем так...»</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--danger);">
+        <h3>Когда родитель требует «по закону»</h3>
+        <p style="font-size:0.95rem; margin-top:8px; color:var(--text);">«Мы работаем строго в рамках закона и муниципальных постановлений. Давайте я вам покажу конкретный пункт, который регулирует этот вопрос».</p>
+      </div>
+      <div class="card" style="border-top:4px solid #805AD5;">
+        <h3>Когда документов не хватает</h3>
+        <p style="font-size:0.95rem; margin-top:8px; color:var(--text);">«Вот список того, что нужно. Давайте зафиксируем вас сейчас, а документы примем, когда будут готовы. Вот моя визитка — пишите, если врач спросит, что именно нужно».</p>
+      </div>
+      <div class="card" style="border-top:4px solid #319795;">
+        <h3>Когда конкуренты дешевле/ближе</h3>
+        <p style="font-size:0.95rem; margin-top:8px; color:var(--text);">«Важно сравнивать. Давайте я покажу конкретные цифры: сколько тренировок в неделю, квалификация тренера, какие соревнования проходят. Тогда решение будет осознанным».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>
+      <strong style="color:white;">Департамент физической культуры и спорта Администрации города Екатеринбурга</strong><br>
+      Обучающее пособие по сервисному обслуживанию клиентов муниципальных спортивных школ
+    </div>
+    <div style="text-align:right;">
+      <span style="opacity:0.7;">29 школ · 57 видов спорта · Один стандарт сервиса</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const m = document.getElementById('mobileNav');
+    m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  // Accordion
+  function toggleAcc(btn) {
+    const acc = btn.parentElement;
+    acc.classList.toggle('open');
+  }
+
+  // Quiz logic
+  function checkQ1(el, correct) {
+    const parent = el.parentElement;
+    Array.from(parent.children).forEach(b => { b.disabled = true; b.classList.remove('correct','wrong'); });
+    if (correct) el.classList.add('correct'); else el.classList.add('wrong');
+    document.getElementById('r1').style.display = 'block';
+  }
+  function checkQ2(el, correct) {
+    const parent = el.parentElement;
+    Array.from(parent.children).forEach(b => { b.disabled = true; b.classList.remove('correct','wrong'); });
+    if (correct) el.classList.add('correct'); else el.classList.add('wrong');
+    document.getElementById('r2').style.display = 'block';
+  }
+  function checkQ3(el, correct) {
+    const parent = el.parentElement;
+    Array.from(parent.children).forEach(b => { b.disabled = true; b.classList.remove('correct','wrong'); });
+    if (correct) el.classList.add('correct'); else el.classList.add('wrong');
+    document.getElementById('r3').style.display = 'block';
+  }
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav.desktop a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.getAttribute('id'); });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#'+cur) a.classList.add('active');
+    });
+    // Progress bar
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progressBar').style.width = (scrollY / h * 100) + '%';
+  });
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0865000f98ef3aa',t:'MTc4MDkwNTA5OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
